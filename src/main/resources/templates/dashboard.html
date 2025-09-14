@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- We will add custom styles in this file -->
+    <link rel="stylesheet" th:href="@{/css/style.css}"> 
+</head>
+<body>
+
+<!-- Include the reusable header fragment -->
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<!-- Main dashboard content with improved design -->
+<div class="container mt-5">
+    
+    <!-- Main Welcome Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-5">Welcome to Your Dashboard</h1>
+        <p class="lead text-muted">Here is a summary of your current enquiries.</p>
+    </div>
+    
+    <!-- This is the new card layout with better styling -->
+    <div class="row">
+        <!-- Total Enquiries Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-white bg-primary h-100 shadow-lg dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total Enquiries</h5>
+                    <p class="card-text display-4 fw-bold" th:text="${dashboard.totalEnquiries}">0</p>
+                </div>
+            </div>
+        </div>
+        <!-- Open Enquiries Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-dark bg-warning h-100 shadow-lg dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Open Enquiries</h5>
+                    <p class="card-text display-4 fw-bold" th:text="${dashboard.openEnquiries}">0</p>
+                </div>
+            </div>
+        </div>
+        <!-- Enrolled Enquiries Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-white bg-success h-100 shadow-lg dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Enrolled Enquiries</h5>
+                    <p class="card-text display-4 fw-bold" th:text="${dashboard.enrolledEnquiries}">0</p>
+                </div>
+            </div>
+        </div>
+        <!-- Lost Enquiries Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-white bg-danger h-100 shadow-lg dashboard-card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Lost Enquiries</h5>
+                    <p class="card-text display-4 fw-bold" th:text="${dashboard.lostEnquiries}">0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <hr class="my-5"/>
+    
+    <!-- Action buttons with better styling -->
+    <div class="text-center">
+        <a th:href="@{/enquiry}" class="btn btn-primary btn-lg me-3">
+            <i class="fas fa-plus-circle me-2"></i> Add New Enquiry
+        </a>
+        <a th:href="@{/enquiries}" class="btn btn-secondary btn-lg">
+            <i class="fas fa-list-alt me-2"></i> View Enquiries
+        </a>
+    </div>
+</div>
+
+<!-- Add Font Awesome for icons (optional but recommended for better UI) -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* Sets a softer background color for the entire page */
+body {
+    background-color: #f8f9fa; /* A very light grey */
+}
+
+/* ============================================= */
+/* NEW NAVBAR STYLES (THIS IS THE FIX) */
+/* ============================================= */
+
+/* This targets our new custom class for the navigation links */
+.navbar .nav-link-button {
+    padding: 0.5rem 1rem; /* Makes the clickable area larger */
+    margin: 0 0.25rem;    /* Adds space between the buttons */
+    border-radius: 0.5rem; /* Creates a nice rounded "pill" shape */
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; /* Smooth hover effect */
+    color: rgba(255, 255, 255, 0.75); /* A slightly faded white for the default state */
+}
+
+/* This creates the hover effect for our button-like links */
+.navbar .nav-link-button:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* A subtle white background highlight */
+    color: #ffffff; /* Makes the text fully white on hover */
+    text-decoration: none; /* Removes any underline */
+}
+
+
+/* ============================================= */
+/* EXISTING DASHBOARD STYLES */
+/* ============================================= */
+
+/* Custom styles for the dashboard cards */
+.dashboard-card {
+    border: none;
+    border-radius: 15px; /* More rounded corners */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* A cool "lift" effect when you hover over a card */
+.dashboard-card:hover {
+    transform: translateY(-10px); /* Lifts the card up */
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important; /* Adds a more prominent shadow */
+}

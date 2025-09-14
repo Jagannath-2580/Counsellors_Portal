@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-2" th:fragment="navbar">
+    <div class="container-fluid">
+        
+        <!-- LEFT SIDE: The Portal Name -->
+        <a class="navbar-brand fw-bold" th:href="@{/dashboard}">
+            Counsellor Portal
+        </a>
+        
+        <!-- RIGHT SIDE: The Navigation Links -->
+        <div class="collapse navbar-collapse">
+            <!-- 'ms-auto' pushes this block to the right -->
+            <ul class="navbar-nav ms-auto align-items-center">
+                
+                <!-- 
+                    THE CHANGE IS HERE:
+                    We are adding a custom class 'nav-link-button' to each link
+                    that we want to style as a button.
+                -->
+                <li class="nav-item">
+                    <a class="nav-link nav-link-button" th:href="@{/dashboard}">Dashboard</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link nav-link-button" th:href="@{/enquiry}">Add Enquiry</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link nav-link-button" th:href="@{/enquiries}">View Enquiries</a>
+                </li>
+                
+                <!-- The styled Logout Button -->
+                <li class="nav-item ms-lg-3">
+                    <a class="btn btn-danger btn-sm" th:href="@{/logout}">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>
